@@ -125,19 +125,15 @@ class Trainer(object):
         consistency_coef = self.cfg.get('consistency_loss_coef', 0.1)
 
         # CSV logging setup (consistency mode only)
-        # csv_path = os.path.join(self.output_dir, 'consistency_log.csv')
-        csv_path = "/nas2/data/heewon.hong/MonoIA_consistency/debug/consistency_log.csv"
+        csv_path = os.path.join(self.output_dir, 'consistency_log.csv')
         csv_header = ['epoch', 'iter', 'loss_cons', 'loss_det_A', 'loss_det_B',
                       'num_pairs', 'dim_diff', 'angle_diff']
-        print(f"[CSV DEBUG] use_consistency={use_consistency}, csv_path={csv_path}")
         if use_consistency:
             os.makedirs(self.output_dir, exist_ok=True)
-            print(f"[CSV DEBUG] Creating/checking CSV file...")
             with open(csv_path, 'a', newline='') as f:
                 w = csv.writer(f)
                 if os.path.getsize(csv_path) == 0:
                     w.writerow(csv_header)
-            print(f"[CSV DEBUG] CSV ready at: {os.path.abspath(csv_path)}")
 
         progress_bar = tqdm.tqdm(total=len(self.train_loader), leave=(self.epoch+1 == self.cfg['max_epoch']), desc='iters')
         for batch_idx, batch in enumerate(self.train_loader):
